@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <form>
+        <div>
+            <label>Id</label>
+            <input type="text" name="id" th:value="${flight.id}" readonly placeholder="Nhập id"/>
+        </div>
+        <div>
+            <label>Số hiệu chuyến bay</label>
+            <input type="text" name="flightNumber" th:value="${flight.flightNumber}" placeholder="Nhập số hiệu chuyến bay">
+        </div>
+        <div>
+            <label>Điểm đến</label>
+            <input type="text" name="destination" th:value="${flight.destination}" placeholder="Nhập điểm đến">
+        </div>
+        <div>
+            <label>Thời gian khởi hành</label>
+            <input type="text" name="departureTime" th:value="${flight.departureTime}" placeholder="Nhập thời gian khởi hành">
+        </div>
+        <div>
+            <label>Giá vé</label>
+            <input type="text" name="ticketPrice" th:value="${flight.ticketPrice}" placeholder="Nhập giá vé">
+        </div>
+        <div>
+            <label>Logo hãng</label>
+            <input type="image" name="airlineLogo" th:src="@{${flight.airlineLogo}}" alt="Logo hãng" style="width: 100px; height: auto;">
+        </div>
+        <div>
+            <button type="submit" style="background-color: aquamarine">Submit</button>
+        </div>
+    </form>
+</body>
+</html>

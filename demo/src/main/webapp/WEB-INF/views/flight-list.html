@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table border="1">
+<tr style="padding: 10px;">
+    <th>ID</th>
+    <th>Số hiệu chuyến bay</th>
+    <th>Điểm đến</th>
+    <th>Thời gian khởi hành</th>
+    <th>Giá vé</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="f : ${flight}">
+    <td th:text="${f.id}"></td>
+    <td th:text="${f.flightNumber}"></td>
+    <td th:text="${f.destination}"></td>
+    <td th:text="${f.departureTime}"></td>
+    <td th:text="${f.ticketPrice}"></td>
+    <td>
+        <a th:href="@{/flights/edit/{id}(id=${f.id})}">Edit</a>
+        |
+        <a th:href="@{/flights/delete/{id}(id=${f.id})}"
+           onclick="return confirm('Bạn có chắc muốn xóa?')">Delete</a>
+    </td>
+</tr>
+    <tr>
+        <td colspan="6" style="text-align: center;">
+           Hiện tại chưa có chuyến bay nào được khai thác
+        </td>
+    </tr>
+</table>
+</body>
+</html>
